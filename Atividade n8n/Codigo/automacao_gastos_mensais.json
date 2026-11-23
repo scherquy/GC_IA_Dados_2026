@@ -1,5 +1,5 @@
 {
-  "name": "My workflow 5",
+  "name": "Automação Gastos Diários",
   "nodes": [
     {
       "parameters": {
@@ -34,7 +34,7 @@
         0
       ],
       "id": "3ace07f7-d86f-428f-9190-ca55fbe0042f",
-      "name": "Google Sheets Trigger",
+      "name": "Respostas no Forms",
       "credentials": {
         "googleSheetsTriggerOAuth2Api": {
           "id": "Ewor2IDdCg1fzOtT",
@@ -229,7 +229,7 @@
         0
       ],
       "id": "8ad587f8-3bd2-4fcb-9b69-c498490def57",
-      "name": "Append or update row in sheet",
+      "name": "Salvar Respostas na Planilha",
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "qgWtWW0AQtXiHRTP",
@@ -254,7 +254,7 @@
         256
       ],
       "id": "fa63e7d5-d1f6-4e55-a006-5592e88e6823",
-      "name": "Schedule Trigger"
+      "name": "Lembrete Diário"
     },
     {
       "parameters": {
@@ -271,7 +271,7 @@
         256
       ],
       "id": "da45bd2d-2f0d-489b-9b93-266c8bcabece",
-      "name": "Send a message",
+      "name": "E-mail com Lembrete",
       "webhookId": "97d41c4c-ce8d-41d5-9e8f-803143cb33cb",
       "credentials": {
         "gmailOAuth2": {
@@ -283,22 +283,22 @@
   ],
   "pinData": {},
   "connections": {
-    "Google Sheets Trigger": {
+    "Respostas no Forms": {
       "main": [
         [
           {
-            "node": "Append or update row in sheet",
+            "node": "Salvar Respostas na Planilha",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Schedule Trigger": {
+    "Lembrete Diário": {
       "main": [
         [
           {
-            "node": "Send a message",
+            "node": "E-mail com Lembrete",
             "type": "main",
             "index": 0
           }
@@ -311,7 +311,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "14f20568-32c2-4de0-8978-db7c6832ef32",
+  "versionId": "b2873217-b6e1-4510-8c72-f209e44778a7",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "c4b67600add0dc4ac4ba8fec867340de1e7f0b6fd28ac63f05676b4cf3f51781"

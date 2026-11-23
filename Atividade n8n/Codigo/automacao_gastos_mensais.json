@@ -1,0 +1,321 @@
+{
+  "name": "My workflow 5",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1iQ6IyiiFuGihy3-Lck9Dmh7X4piyZDR5gXREFYXriY0",
+          "mode": "list",
+          "cachedResultName": "Registro de Gastos Diários (respostas)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iQ6IyiiFuGihy3-Lck9Dmh7X4piyZDR5gXREFYXriY0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 309461386,
+          "mode": "list",
+          "cachedResultName": "Respostas ao formulário 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iQ6IyiiFuGihy3-Lck9Dmh7X4piyZDR5gXREFYXriY0/edit#gid=309461386"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "3ace07f7-d86f-428f-9190-ca55fbe0042f",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "Ewor2IDdCg1fzOtT",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1QCPaSHslGW33MtSC1feGvp11gpqYBcrjMNDu_Hm2sQo",
+          "mode": "list",
+          "cachedResultName": "Novembro",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QCPaSHslGW33MtSC1feGvp11gpqYBcrjMNDu_Hm2sQo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2016832831,
+          "mode": "list",
+          "cachedResultName": "Gastos Mensais",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QCPaSHslGW33MtSC1feGvp11gpqYBcrjMNDu_Hm2sQo/edit#gid=2016832831"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Dia": "={{ $json['DATA DO GASTO'].split('/')[0] }}",
+            "Mercado": "={{ $json['CATEGORIA'] === 'Mercado' ? $json['VALOR'].toString().replace('.', ',') : '' }}",
+            "Farmácia": "={{ $json['CATEGORIA'] === 'Farmácia' ? $json['VALOR'].toString().replace('.', ',') : '' }}",
+            "Anticoncepcional": "={{ $json['CATEGORIA'] === 'Anticoncepcional' ? $json['VALOR'].toString().replace('.', ',') : '' }}",
+            "Streaming / Celular": "={{ $json['CATEGORIA'] === 'Streaming / Celular ' ? $json['VALOR'].toString().replace('.', ',') : '' }}",
+            "Roupas / Acessórios": "={{ $json['CATEGORIA'] === 'Roupas / Acessórios ' ? $json['VALOR'].toString().replace('.', ',') : '' }}",
+            "Lavanderia": "={{ $json['CATEGORIA'] === 'Lavanderia' ? $json['VALOR'].toString().replace('.', ',') : '' }}",
+            "Rolês": "={{ $json['CATEGORIA'] === 'Rolês' ? $json['VALOR'].toString().replace('.', ',') : '' }}",
+            "Transporte": "={{ $json['CATEGORIA'] === 'Transporte' ? $json['VALOR'].toString().replace('.', ',') : '' }}",
+            "Anel de Formatura": "={{ $json['CATEGORIA'] === 'Anel de Formatura' ? $json['VALOR'].toString().replace('.', ',') : '' }}",
+            "Reserva de Emergência": "={{ $json['CATEGORIA'] === 'Reserva de Emergência ' ? $json['VALOR'].toString().replace('.', ',') : '' }}",
+            "Total do Dia": "=",
+            "Fatura do Cartão": "={{ $json['CATEGORIA'] === 'Fatura do Cartão' ? $json['VALOR'].toString().replace('.', ',') : '' }}"
+          },
+          "matchingColumns": [
+            "Dia"
+          ],
+          "schema": [
+            {
+              "id": "Dia",
+              "displayName": "Dia",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Mercado",
+              "displayName": "Mercado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Farmácia",
+              "displayName": "Farmácia",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Anticoncepcional",
+              "displayName": "Anticoncepcional",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Streaming / Celular",
+              "displayName": "Streaming / Celular",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lavanderia",
+              "displayName": "Lavanderia",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Roupas / Acessórios",
+              "displayName": "Roupas / Acessórios",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Rolês",
+              "displayName": "Rolês",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Anel de Formatura",
+              "displayName": "Anel de Formatura",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Transporte",
+              "displayName": "Transporte",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reserva de Emergência",
+              "displayName": "Reserva de Emergência",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Fatura do Cartão",
+              "displayName": "Fatura do Cartão",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Total do Dia",
+              "displayName": "Total do Dia",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Categoria",
+              "displayName": "Categoria",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Total",
+              "displayName": "Total",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "8ad587f8-3bd2-4fcb-9b69-c498490def57",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "qgWtWW0AQtXiHRTP",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 21
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -80,
+        256
+      ],
+      "id": "fa63e7d5-d1f6-4e55-a006-5592e88e6823",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "jschervensquy@gmail.com",
+        "subject": "REGISTRO DIÁRIO DOS GASTOS",
+        "emailType": "text",
+        "message": "Link para registrar os gastos diários: https://docs.google.com/forms/d/e/1FAIpQLScpgiXIhte942SKyipwO2YM5unhQFe06rbgeCjqP-povtVzTg/viewform?usp=dialog",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        128,
+        256
+      ],
+      "id": "da45bd2d-2f0d-489b-9b93-266c8bcabece",
+      "name": "Send a message",
+      "webhookId": "97d41c4c-ce8d-41d5-9e8f-803143cb33cb",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "3a7loGHdycKmNUi9",
+          "name": "Gmail account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "14f20568-32c2-4de0-8978-db7c6832ef32",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c4b67600add0dc4ac4ba8fec867340de1e7f0b6fd28ac63f05676b4cf3f51781"
+  },
+  "id": "UlohA48ztFDaDUpV",
+  "tags": []
+}

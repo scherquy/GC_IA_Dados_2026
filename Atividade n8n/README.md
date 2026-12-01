@@ -21,5 +21,5 @@ O fluxo é dividido em dois caminhos:
 
 ## Lógica de Funcionamento
 * O nó **Respostas no Forms** monitora a planilha de respostas do formulário.
-* O nó **Salvar Respostas na Planilha** busca a linha correspondente ao **Dia** e utiliza **expressões condicionais** (ex: `{{ $json['CATEGORIA'] === 'Mercado' ? $json['VALOR'] : '' }}`) para preencher apenas a coluna da categoria escolhida, mantendo os gráficos e somatórios da planilha intactos.
+* O nó **Salvar Respostas na Planilha** busca a linha correspondente ao **Dia** e utiliza **Expressões Condicionais** (ex: `{{ $json['CATEGORIA'] === 'Mercado' ? $json['VALOR'] : '' }}`) para preencher apenas a coluna da categoria escolhida, mantendo os gráficos e somatórios da planilha intactos.
 * O nó **Lembrete Diário** dispara o nó **E-mail com Lembrete** diariamente às 21h.

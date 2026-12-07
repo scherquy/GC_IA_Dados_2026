@@ -1,2 +1,4 @@
 venv
 testes
+__pycache__
+*.db

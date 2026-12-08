@@ -1,4 +1,6 @@
-venv
+venv/
 testes
-__pycache__
+__pycache__/
+.pytest_cache/
 *.db
+envio.py
